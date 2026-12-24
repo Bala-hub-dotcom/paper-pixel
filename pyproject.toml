@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-pixel"
+version = "0.1.0"
+description = "A web app for converting and resizing images and documents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Project contributors" }]
+dependencies = [
+    "Flask>=3,<4",
+    "Pillow>=13,<14",
+    "pdf2docx>=0.5.13,<1",
+    "pydocx-pdf>=0.1.0,<0.2",
+    "openpyxl>=3.1,<4",
+    "pillow-heif>=1.1,<2",
+    "qrcode[pil]>=8,<9",
+    "imageio-ffmpeg>=0.6,<1",
+]
+
+[project.scripts]
+paper-pixel = "paper_pixel.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paper_pixel = ["client/index.html", "client/assets/*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+

@@ -1,0 +1,42 @@
+"""Per-service modules for the PDF & Documents category."""
+from importlib import import_module
+
+SERVICES = {
+    'pdf-to-word': import_module('.pdf_to_word', __name__),
+    'word-to-pdf': import_module('.word_to_pdf', __name__),
+    'images-to-pdf': import_module('.images_to_pdf', __name__),
+    'pdf-to-jpg': import_module('.pdf_to_jpg', __name__),
+    'merge-pdf': import_module('.merge_pdf', __name__),
+    'split-pdf': import_module('.split_pdf', __name__),
+    'compress-pdf': import_module('.compress_pdf', __name__),
+    'unlock-pdf': import_module('.unlock_pdf', __name__),
+    'protect-pdf': import_module('.protect_pdf', __name__),
+    'sign-pdf': import_module('.sign_pdf', __name__),
+    'reorder-pdf': import_module('.reorder_pdf', __name__),
+    'pdf-to-excel': import_module('.pdf_to_excel', __name__),
+    'rotate-pdf-pages': import_module('.rotate_pdf_pages', __name__),
+    'watermark-pdf': import_module('.watermark_pdf', __name__),
+    'add-pdf-page-numbers': import_module('.add_pdf_page_numbers', __name__),
+    'ocr-pdf': import_module('.ocr_pdf', __name__),
+    'excel-to-pdf': import_module('.excel_to_pdf', __name__),
+    'pdf-to-powerpoint': import_module('.pdf_to_powerpoint', __name__),
+    'powerpoint-to-pdf': import_module('.powerpoint_to_pdf', __name__),
+    'html-to-pdf': import_module('.html_to_pdf', __name__),
+    'markdown-to-pdf': import_module('.markdown_to_pdf', __name__),
+    'text-to-pdf': import_module('.text_to_pdf', __name__),
+    'pdf-to-text': import_module('.pdf_to_text', __name__),
+    'repair-pdf': import_module('.repair_pdf', __name__),
+    'flatten-pdf': import_module('.flatten_pdf', __name__),
+    'grayscale-pdf': import_module('.grayscale_pdf', __name__),
+    'crop-pdf-margins': import_module('.crop_pdf_margins', __name__),
+    'compare-pdfs': import_module('.compare_pdfs', __name__),
+    'edit-pdf-metadata': import_module('.edit_pdf_metadata', __name__),
+    'extract-images-pdf': import_module('.extract_images_pdf', __name__),
+    'epub-to-pdf': import_module('.epub_to_pdf', __name__),
+    'pdf-to-epub': import_module('.pdf_to_epub', __name__),
+    'csv-to-excel': import_module('.csv_to_excel', __name__),
+    'excel-to-csv': import_module('.excel_to_csv', __name__),
+    'invoice-resume-builder': import_module('.invoice_resume_builder', __name__),
+}
+BACKEND_SERVICES = {service_id: module.run for service_id, module in SERVICES.items() if module.BACKEND_SUPPORTED}
+__all__ = ["BACKEND_SERVICES", "SERVICES"]
