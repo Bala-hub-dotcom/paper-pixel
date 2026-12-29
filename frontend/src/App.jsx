@@ -71,6 +71,8 @@ export default function App() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [settings, setSettings] = useState({ format: "jpg", width: "800", height: "600", resize_mode: "pixels", scale_percent: "50", keep_aspect: true, target_kb: "50", degrees: "0", aspect: "free", scale: "2", watermark: "", pages: "1-3", password: "", signature: "", start: "0", duration: "5", dpi: "180" });
   const fileRef = useRef(null);
+  const previewRef = useRef(null);
+  const [hasPreview, setHasPreview] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -135,6 +137,20 @@ export default function App() {
     setDownloadMessage("");
     setAuthError("");
     if (fileRef.current) fileRef.current.value = "";
+  }
+
+  function handlePreviewLoad() {
+    setHasPreview(true);
+  }
+
+  function applyPreviewResize() {
+    if (!files.length || !previewRef.current) return;
+    // Trigger the form submit with the new width/height settings
+    // The form will read settings.width and settings.height
+    if (fileRef.current) {
+      // Trigger file input change to re-process with new settings
+      fileRef.current.click();
+    }
   }
   const selected = services.find((item) => item.id === selectedId) ?? services[0];
   const selectedCategory = categories.find((category) => category.name === activeCategory) ?? null;
@@ -280,7 +296,64 @@ export default function App() {
           <div className="form-heading"><div className="format-tag">{selected.category}</div><ToolGlyph service={selected} /><h2>{selected.name}</h2><p>{selected.description}</p></div>
           {error && <div className="alert" role="alert">{error}</div>}
           {downloadMessage && <div className="success-message" role="status" aria-live="polite">{downloadMessage} Check your downloads.</div>}
-          {auth.loading ? <div className="setup-notice" role="status"><p>Checking your Google sign-in status…</p></div> : !auth.user ? <SignInGate toolName={selected.name} configured={auth.configured} signInHref={signInHref(selected.id)} /> : isLocal ? <LocalTools key={selected.id} service={selected} onAuthRequired={handleAuthRequired} /> : <form onSubmit={convert} aria-busy={busy}>
+          {auth.loading ? <div className="setup-notice" role="status"><p>Checking your Google sign-in status…</p></div> : !auth.user ? <SignInGate toolName={selected.name} configured={auth.configured} signInHref={signInHref(selected.id)} /> : isLocal ? (
+            // Preview area for interactive tools
+            <div className="preview-wrapper">
+              {files.length && (
+                <div className="preview-container">
+                  <img
+                    ref={previewRef}
+                    src={URL.createObjectURL(files[0])}
+                    alt="Preview"
+                    onLoad={handlePreviewLoad}
+                    style={{
+                      maxWidth: '100%',
+                      height: 'auto',
+                      borderRadius: '8px',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    }}
+                  />
+                  {hasPreview && (
+                    <div className="preview-controls">
+                      <label className="field-label">
+                        Resize width (px)
+                        <input
+                          type="number"
+                          value={settings.width}
+                          onChange={(e) => set("width", e.target.value)}
+                          min="1"
+                          max="12000"
+                          style={{ width: '100%' }}
+                        />
+                      </label>
+                      <label className="field-label" style={{ marginTop: '12px' }}>
+                        Resize height (px)
+                        <input
+                          type="number"
+                          value={settings.height}
+                          onChange={(e) => set("height", e.target.value)}
+                          min="1"
+                          max="12000"
+                          style={{ width: '100%' }}
+                        />
+                      </label>
+                      <button
+                        onClick={applyPreviewResize}
+                        className="submit-button mt-3"
+                        style={{ width: '100%', marginTop: '8px' }}
+                      >
+                        Apply preview resize
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        ) : (
+          <SignInGate toolName={selected.name} configured={auth.configured} signInHref={signInHref(selected.id)} />
+        )}
+        {auth.loading ? <div className="setup-notice" role="status"><p>Checking your Google sign-in status…</p></div> : !auth.user ? <SignInGate toolName={selected.name} configured={auth.configured} signInHref={signInHref(selected.id)} /> : isLocal ? <LocalTools key={selected.id} service={selected} onAuthRequired={handleAuthRequired} /> : <form onSubmit={convert} aria-busy={busy}>
             <label className={`upload-zone${dragging ? " dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); acceptFiles(event.dataTransfer.files); }}>
               <span className="upload-icon" aria-hidden="true">↑</span><strong>Drop your file here or <span>browse</span></strong><small>{selected.accept ? `${selected.accept.split(",").map((type) => type.replace(".", "").toUpperCase()).join(", ")} · ` : ""}{selected.multiple ? "Choose files · Up to 50 MB total" : "One file · Up to 50 MB"}</small>
               <input ref={fileRef} type="file" accept={selected.accept} multiple={selected.multiple} required onChange={(event) => acceptFiles(event.target.files)} />
