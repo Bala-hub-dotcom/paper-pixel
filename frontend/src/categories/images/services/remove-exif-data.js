@@ -4,6 +4,6 @@ export default {
   name: "Remove EXIF data",
   description: "Strip hidden location and device metadata before sharing.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

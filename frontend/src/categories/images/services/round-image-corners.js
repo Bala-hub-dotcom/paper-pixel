@@ -4,6 +4,6 @@ export default {
   name: "Round image corners",
   description: "Apply rounded borders or circular crops to photos.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

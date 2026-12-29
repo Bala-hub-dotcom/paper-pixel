@@ -4,6 +4,6 @@ export default {
   name: "Blur face / censor",
   description: "Hide sensitive details, faces, or license plates in photos.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

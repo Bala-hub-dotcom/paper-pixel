@@ -1,8 +1,15 @@
-"""Service module for pdf-to-text; backend implementation is planned."""
 from pathlib import Path
 from collections.abc import Mapping
-SERVICE_ID = 'pdf-to-text'
-STATUS = 'planned'
-BACKEND_SUPPORTED = False
-def run(sources: list[Path], form: Mapping[str, str], workdir: Path):
-    raise RuntimeError("This service has no Python upload handler; use its browser tool or add the backend implementation here.")
+from .pdf_tools import pdf_to_text
+
+SERVICE_ID = "pdf-to-text"
+STATUS = "ready"
+BACKEND_SUPPORTED = True
+
+def run(sources: list[Path], form: Mapping[str, str], workdir: Path) -> Path:
+    if not sources:
+        raise ValueError("Choose a PDF file.")
+    source = sources[0]
+    output = workdir / "extracted.txt"
+    pdf_to_text(source, output)
+    return output

@@ -4,6 +4,6 @@ export default {
   name: "Split GIF frames",
   description: "Extract frames from an animated GIF as PNG images.",
   accept: ".gif",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

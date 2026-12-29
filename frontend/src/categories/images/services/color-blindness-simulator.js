@@ -4,6 +4,6 @@ export default {
   name: "Color blindness simulator",
   description: "Preview images with common color vision deficiencies.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

@@ -4,6 +4,6 @@ export default {
   name: "Base64 to Image",
   description: "Decode Base64 data and download it as an image.",
   accept: "",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

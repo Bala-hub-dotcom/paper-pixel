@@ -4,6 +4,6 @@ export default {
   name: "Split image (Grid)",
   description: "Slice a photo into 3×3 or 3×1 social media tiles.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

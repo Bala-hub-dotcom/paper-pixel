@@ -4,6 +4,6 @@ export default {
   name: "Meme generator",
   description: "Add custom top and bottom captions to an image.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

@@ -4,6 +4,6 @@ export default {
   name: "Image to ASCII art",
   description: "Convert a picture into character-based text art.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

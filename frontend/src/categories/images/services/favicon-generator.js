@@ -4,6 +4,6 @@ export default {
   name: "Favicon generator",
   description: "Create multi-size ICO and PNG app icons from a logo.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

@@ -4,6 +4,6 @@ export default {
   name: "Change background color",
   description: "Replace transparent or plain backgrounds with a solid color.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

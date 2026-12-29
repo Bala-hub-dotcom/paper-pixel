@@ -4,6 +4,6 @@ export default {
   name: "Add border / frame",
   description: "Add a solid border or Polaroid-style frame to a photo.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

@@ -1,8 +1,30 @@
-"""Service module for excel-to-csv; backend implementation is planned."""
 from pathlib import Path
 from collections.abc import Mapping
-SERVICE_ID = 'excel-to-csv'
-STATUS = 'planned'
-BACKEND_SUPPORTED = False
-def run(sources: list[Path], form: Mapping[str, str], workdir: Path):
-    raise RuntimeError("This service has no Python upload handler; use its browser tool or add the backend implementation here.")
+import csv
+try:
+    import openpyxl
+except ImportError:
+    openpyxl = None
+
+SERVICE_ID = "excel-to-csv"
+STATUS = "ready"
+BACKEND_SUPPORTED = True
+
+def run(sources: list[Path], form: Mapping[str, str], workdir: Path) -> Path:
+    if not sources:
+        raise ValueError("Choose an Excel file.")
+    if openpyxl is None:
+        raise RuntimeError("Excel-to-CSV needs openpyxl. Install it to use this tool.")
+
+    source = sources[0]
+    output = workdir / "converted.csv"
+
+    wb = openpyxl.load_workbook(source, data_only=True)
+    ws = wb.active
+
+    with open(output, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        for row in ws.iter_rows(values_only=True):
+            writer.writerow(row)
+
+    return output

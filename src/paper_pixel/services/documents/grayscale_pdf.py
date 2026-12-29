@@ -1,8 +1,19 @@
-"""Service module for grayscale-pdf; backend implementation is planned."""
 from pathlib import Path
 from collections.abc import Mapping
-SERVICE_ID = 'grayscale-pdf'
-STATUS = 'planned'
-BACKEND_SUPPORTED = False
-def run(sources: list[Path], form: Mapping[str, str], workdir: Path):
-    raise RuntimeError("This service has no Python upload handler; use its browser tool or add the backend implementation here.")
+import pymupdf as fitz
+
+SERVICE_ID = "grayscale-pdf"
+STATUS = "ready"
+BACKEND_SUPPORTED = True
+
+def run(sources: list[Path], form: Mapping[str, str], workdir: Path) -> Path:
+    if not sources:
+        raise ValueError("Choose a PDF file.")
+    source = sources[0]
+    output = workdir / "grayscale.pdf"
+
+    with fitz.open(source) as doc:
+        for page in doc:
+            page.colorspace_convert(fitz.csGRAY)
+        doc.save(output, garbage=4, deflate=True)
+    return output

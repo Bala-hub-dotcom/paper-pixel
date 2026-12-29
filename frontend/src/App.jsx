@@ -10,7 +10,7 @@ import {
   Regex, Ruler, Scaling, ScanText, ScreenShare, Scissors, Search, ShieldCheck,
   Signature, Shrink, Smartphone, Stamp, Table, TextCursorInput, UnlockKeyhole,
   LoaderCircle, LogOut, Sparkles, Lock, X,
-  Video, VideoOff, WandSparkles,
+  Video, VideoOff, WandSparkles, Link
 } from "lucide-react";
 
 const localCategories = new Set(["Text & Productivity", "Calculators & Converters", "Developer Tools"]);
@@ -39,6 +39,10 @@ const settingsByService = {
   "crop-rotate": ["degrees", "aspect"],
   "image-enhance": ["scale"],
   "image-watermark": ["watermark"],
+  "image-border": ["border_color", "border_width"],
+  "pixelate-image": ["pixel_size"],
+  "change-background-color": ["background_color"],
+  "round-image-corners": ["radius"],
   "pdf-to-jpg": ["dpi"],
   "split-pdf": ["pages"],
   "reorder-pdf": ["pages"],
@@ -450,8 +454,19 @@ function SiteFooter({ onChoose }) {
         </div>)}
       </div>
 
-      <div className="mt-9 border-t border-slate-200 pt-4 text-xs text-slate-400">
+      <div className="mt-9 border-t border-slate-200 pt-4 text-xs text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-3">
         <span>© {new Date().getFullYear()} Paper Pixel</span>
+        <div className="flex gap-4">
+          <a href="https://github.com/paper-pixel/paper-pixel" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" className="hover:text-orange-700 transition">
+            <GitCompareArrows size={16} aria-hidden="true" />
+          </a>
+          <a href="https://twitter.com/paperpixel" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="hover:text-orange-700 transition">
+            <X size={16} aria-hidden="true" />
+          </a>
+          <a href="https://linkedin.com/company/paper-pixel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-orange-700 transition">
+            <Link size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   </footer>;
@@ -500,6 +515,10 @@ function FileOptions({ service, settings, set }) {
   if (service.id === "crop-rotate") return <div className="options"><div className="dimension-fields"><label>Rotation<select value={settings.degrees} onChange={(event) => set("degrees", event.target.value)}><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><label>Crop ratio<select value={settings.aspect} onChange={(event) => set("aspect", event.target.value)}>{["free","1:1","4:3","3:2","16:9","4:5"].map((ratio)=><option key={ratio}>{ratio}</option>)}</select></label></div></div>;
   if (service.id === "image-enhance") return <div className="options"><label>Enlarge<select value={settings.scale} onChange={(event) => set("scale", event.target.value)}><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label><p>Uses high-quality resampling and light sharpening, not AI reconstruction.</p></div>;
   if (service.id === "image-watermark") return <div className="options">{field("Watermark text","watermark","text",{maxLength:80,required:true})}</div>;
+  if (service.id === "image-border") return <div className="options">{field("Border color","border_color","text",{defaultValue:"#ffffff"})}{field("Border width (px)","border_width","number",{min:1,max:200})}</div>;
+  if (service.id === "pixelate-image") return <div className="options">{field("Pixel size","pixel_size","number",{min:2,max:50})}</div>;
+  if (service.id === "change-background-color") return <div className="options">{field("Background color","background_color","text",{defaultValue:"#ffffff"})}</div>;
+  if (service.id === "round-image-corners") return <div className="options">{field("Corner radius (px)","radius","number",{min:1,max:500})}</div>;
   if (service.id === "pdf-to-jpg") return <div className="options">{field("Resolution (DPI)","dpi","number",{min:72,max:400})}</div>;
   if (["split-pdf","reorder-pdf"].includes(service.id)) return <div className="options">{field(service.id === "split-pdf" ? "Pages to extract" : "Page order (leave out pages to delete)","pages","text",{placeholder:"1-3, 5"})}<small>Use page numbers like 1-3, 5.</small></div>;
   if (["protect-pdf","unlock-pdf"].includes(service.id)) return <div className="options">{field("PDF password","password","password",{required:true,autoComplete:"new-password"})}</div>;

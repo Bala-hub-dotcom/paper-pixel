@@ -4,6 +4,6 @@ export default {
   name: "Image color picker",
   description: "Extract HEX, RGB, and HSL color codes from an uploaded photo.",
   accept: ".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };

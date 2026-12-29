@@ -1,8 +1,14 @@
-"""Service module for extract-images-pdf; backend implementation is planned."""
 from pathlib import Path
 from collections.abc import Mapping
-SERVICE_ID = 'extract-images-pdf'
-STATUS = 'planned'
-BACKEND_SUPPORTED = False
-def run(sources: list[Path], form: Mapping[str, str], workdir: Path):
-    raise RuntimeError("This service has no Python upload handler; use its browser tool or add the backend implementation here.")
+from .pdf_tools import extract_images_pdf
+
+SERVICE_ID = "extract-images-pdf"
+STATUS = "ready"
+BACKEND_SUPPORTED = True
+
+def run(sources: list[Path], form: Mapping[str, str], workdir: Path) -> Path:
+    if not sources:
+        raise ValueError("Choose a PDF file.")
+    source = sources[0]
+    output = workdir / "images"
+    return extract_images_pdf(source, output, workdir)

@@ -4,6 +4,6 @@ export default {
   name: "SVG to PNG / JPG",
   description: "Rasterize SVG artwork into a bitmap image.",
   accept: ".svg",
-  status: "planned",
+  status: "ready",
   multiple: false,
 };
